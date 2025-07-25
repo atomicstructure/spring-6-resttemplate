@@ -75,7 +75,7 @@ public class BeerClientMockTest {
     void testListBeersWithQueryParam() throws JsonProcessingException {
         String response = objectMapper.writeValueAsString(getPage());
 
-        URI uri = UriComponentsBuilder.fromHttpUrl(URL + BeerClientImpl.BEERS_URL)
+        URI uri = UriComponentsBuilder.fromUriString(URL + BeerClientImpl.BEERS_URL)
                 .queryParam("beerName", "ALE")
                 .build().toUri();
 
