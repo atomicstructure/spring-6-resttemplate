@@ -81,6 +81,7 @@ public class BeerClientMockTest {
 
         server.expect(method(HttpMethod.GET))
                 .andExpect(requestTo(uri))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andExpect(queryParam("beerName", "ALE"))
                 .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
 
@@ -95,6 +96,7 @@ public class BeerClientMockTest {
         server.expect(method(HttpMethod.DELETE))
                 .andExpect(requestToUriTemplate(URL + BeerClientImpl.BEER_ID_URL,
                         dto.getId()))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withResourceNotFound());
 
         assertThrows(HttpClientErrorException.class,
@@ -110,6 +112,7 @@ public class BeerClientMockTest {
         server.expect(method(HttpMethod.DELETE))
                 .andExpect(requestToUriTemplate(URL + BeerClientImpl.BEER_ID_URL,
                         dto.getId()))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withNoContent());
 
         beerClient.deleteBeer(dto.getId());
@@ -122,6 +125,7 @@ public class BeerClientMockTest {
         server.expect(method(HttpMethod.PUT))
                 .andExpect(requestToUriTemplate(URL + BeerClientImpl.BEER_ID_URL,
                         dto.getId()))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withNoContent());
 
         mockGetOperation();
@@ -138,6 +142,7 @@ public class BeerClientMockTest {
         server.expect(method(HttpMethod.POST))
                 .andExpect(requestTo(URL +
                         BeerClientImpl.BEERS_URL))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withAccepted().location(uri));
 
         mockGetOperation();
@@ -157,6 +162,7 @@ public class BeerClientMockTest {
         server.expect(method(HttpMethod.GET))
                 .andExpect(requestToUriTemplate(URL +
                         BeerClientImpl.BEER_ID_URL, dto.getId()))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withSuccess(dtoJson, MediaType.APPLICATION_JSON));
     }
 
@@ -166,6 +172,7 @@ public class BeerClientMockTest {
 
         server.expect(method(HttpMethod.GET))
                 .andExpect(requestTo(URL + BeerClientImpl.BEERS_URL))
+                .andExpect(header("Authorization", "Basic YXRvbWljc3RydWN0dXJlOkZsb2F0aW5nMSE="))
                 .andRespond(withSuccess(payload, MediaType.APPLICATION_JSON));
 
         Page<BeerDTO> dtos = beerClient.listBeers();
