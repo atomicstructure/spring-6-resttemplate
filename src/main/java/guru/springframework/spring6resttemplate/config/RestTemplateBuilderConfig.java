@@ -14,17 +14,10 @@ public class RestTemplateBuilderConfig {
     String rootUrl;
 
 
-    @Value("${rest.template.username}")
-    String Username;
-
-    @Value("${rest.template.password}")
-    String Password;
-
     @Bean
     RestTemplateBuilder restTemplateBuilder(RestTemplateBuilderConfigurer configurer) {
         assert  rootUrl != null;
         return  configurer.configure(new RestTemplateBuilder())
-                .basicAuthentication(Username, Password)
                 .uriTemplateHandler(new DefaultUriBuilderFactory(rootUrl));
 
     }
